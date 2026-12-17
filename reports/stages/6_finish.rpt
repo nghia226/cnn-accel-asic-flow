@@ -1,0 +1,1180 @@
+
+==========================================================================
+finish report_tns
+--------------------------------------------------------------------------
+tns max 0.00
+
+==========================================================================
+finish report_wns
+--------------------------------------------------------------------------
+wns max 0.00
+
+==========================================================================
+finish report_worst_slack
+--------------------------------------------------------------------------
+worst slack max 13.68
+
+==========================================================================
+finish report_clock_min_period
+--------------------------------------------------------------------------
+core_clock period_min = 6.32 fmax = 158.25
+
+==========================================================================
+finish report_clock_skew
+--------------------------------------------------------------------------
+Clock core_clock
+   0.91 source latency cnn_core.datapath.controller.context_rg[24]$_DFFE_PN0P_/CK ^
+  -0.79 target latency cnn_core.datapath.controller.weight_n_base_rg[2]$_DFFE_PN0P_/CK ^
+   0.00 CRPR
+--------------
+   0.12 setup skew
+
+
+==========================================================================
+finish report_checks -path_delay min
+--------------------------------------------------------------------------
+Startpoint: s00_axi_aresetn (input port clocked by core_clock)
+Endpoint: cnn_core.datapath.alu_array.gen_alu_lane[2].alu.mac.sum_stage1_rg[19]$_DFF_PN0_
+          (removal check against rising-edge clock core_clock)
+Path Group: asynchronous
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (propagated)
+                          4.00    4.00 ^ input external delay
+     1    1.11    0.00    0.00    4.00 ^ s00_axi_aresetn (in)
+                                         s00_axi_aresetn (net)
+                  0.00    0.00    4.00 ^ input7/A (BUF_X1)
+     4   38.58    0.08    0.09    4.09 ^ input7/Z (BUF_X1)
+                                         net6 (net)
+                  0.09    0.03    4.12 ^ cnn_core.datapath.alu_array.gen_alu_lane[2].alu.mac.sum_stage1_rg[19]$_DFF_PN0_/RN (DFFR_X1)
+                                  4.12   data arrival time
+
+                          0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock source latency
+     1   14.69    0.00    0.00    0.00 ^ s00_axi_aclk (in)
+                                         s00_axi_aclk (net)
+                  0.00    0.00    0.00 ^ wire106333/A (BUF_X8)
+     2   55.46    0.01    0.02    0.02 ^ wire106333/Z (BUF_X8)
+                                         net106332 (net)
+                  0.03    0.02    0.05 ^ wire106332/A (BUF_X16)
+     1   48.43    0.01    0.03    0.07 ^ wire106332/Z (BUF_X16)
+                                         net106331 (net)
+                  0.02    0.02    0.09 ^ wire106331/A (BUF_X16)
+     1   60.58    0.01    0.03    0.12 ^ wire106331/Z (BUF_X16)
+                                         net106330 (net)
+                  0.03    0.02    0.14 ^ clkbuf_regs_0_core_clock/A (CLKBUF_X3)
+     1    1.55    0.01    0.03    0.17 ^ clkbuf_regs_0_core_clock/Z (CLKBUF_X3)
+                                         s00_axi_aclk_regs (net)
+                  0.01    0.00    0.17 ^ clkbuf_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     2   43.91    0.03    0.06    0.23 ^ clkbuf_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_0_s00_axi_aclk_regs (net)
+                  0.03    0.00    0.24 ^ clkbuf_1_0_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     1   26.92    0.02    0.06    0.30 ^ clkbuf_1_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_1_0_0_s00_axi_aclk_regs (net)
+                  0.02    0.01    0.30 ^ clkbuf_1_0_1_s00_axi_aclk_regs/A (CLKBUF_X3)
+     2   36.47    0.03    0.06    0.36 ^ clkbuf_1_0_1_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_1_0_1_s00_axi_aclk_regs (net)
+                  0.03    0.00    0.37 ^ clkbuf_2_0_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     1   22.06    0.02    0.05    0.42 ^ clkbuf_2_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_2_0_0_s00_axi_aclk_regs (net)
+                  0.02    0.01    0.42 ^ clkbuf_2_0_1_s00_axi_aclk_regs/A (CLKBUF_X3)
+     2   33.30    0.03    0.06    0.48 ^ clkbuf_2_0_1_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_2_0_1_s00_axi_aclk_regs (net)
+                  0.03    0.00    0.48 ^ clkbuf_3_0_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     2   27.77    0.02    0.06    0.54 ^ clkbuf_3_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_3_0_0_s00_axi_aclk_regs (net)
+                  0.02    0.00    0.54 ^ clkbuf_4_0_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     4   37.95    0.03    0.06    0.61 ^ clkbuf_4_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_4_0_0_s00_axi_aclk_regs (net)
+                  0.03    0.00    0.61 ^ clkbuf_6_1_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+    16   63.32    0.05    0.08    0.69 ^ clkbuf_6_1_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_6_1_0_s00_axi_aclk_regs (net)
+                  0.05    0.00    0.70 ^ clkbuf_10_25_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+    13   31.29    0.03    0.07    0.76 ^ clkbuf_10_25_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_10_25_0_s00_axi_aclk_regs (net)
+                  0.03    0.00    0.77 ^ clkbuf_leaf_13444_s00_axi_aclk_regs/A (CLKBUF_X3)
+     6   11.03    0.01    0.04    0.81 ^ clkbuf_leaf_13444_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_leaf_13444_s00_axi_aclk_regs (net)
+                  0.01    0.00    0.81 ^ cnn_core.datapath.alu_array.gen_alu_lane[2].alu.mac.sum_stage1_rg[19]$_DFF_PN0_/CK (DFFR_X1)
+                          0.00    0.81   clock reconvergence pessimism
+                          0.30    1.10   library removal time
+                                  1.10   data required time
+-----------------------------------------------------------------------------
+                                  1.10   data required time
+                                 -4.12   data arrival time
+-----------------------------------------------------------------------------
+                                  3.02   slack (MET)
+
+
+Startpoint: cnn_core.datapath.controller.weight_addr_rg[11]$_DFFE_PN0P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: cnn_core.datapath.weight_ram.gen_ram[3].u_ram
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock source latency
+     1   14.69    0.00    0.00    0.00 ^ s00_axi_aclk (in)
+                                         s00_axi_aclk (net)
+                  0.00    0.00    0.00 ^ wire106333/A (BUF_X8)
+     2   55.46    0.01    0.02    0.02 ^ wire106333/Z (BUF_X8)
+                                         net106332 (net)
+                  0.03    0.02    0.05 ^ wire106332/A (BUF_X16)
+     1   48.43    0.01    0.03    0.07 ^ wire106332/Z (BUF_X16)
+                                         net106331 (net)
+                  0.02    0.02    0.09 ^ wire106331/A (BUF_X16)
+     1   60.58    0.01    0.03    0.12 ^ wire106331/Z (BUF_X16)
+                                         net106330 (net)
+                  0.03    0.02    0.14 ^ clkbuf_regs_0_core_clock/A (CLKBUF_X3)
+     1    1.55    0.01    0.03    0.17 ^ clkbuf_regs_0_core_clock/Z (CLKBUF_X3)
+                                         s00_axi_aclk_regs (net)
+                  0.01    0.00    0.17 ^ clkbuf_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     2   43.91    0.03    0.06    0.23 ^ clkbuf_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_0_s00_axi_aclk_regs (net)
+                  0.03    0.00    0.24 ^ clkbuf_1_0_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     1   26.92    0.02    0.06    0.30 ^ clkbuf_1_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_1_0_0_s00_axi_aclk_regs (net)
+                  0.02    0.01    0.30 ^ clkbuf_1_0_1_s00_axi_aclk_regs/A (CLKBUF_X3)
+     2   36.47    0.03    0.06    0.36 ^ clkbuf_1_0_1_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_1_0_1_s00_axi_aclk_regs (net)
+                  0.03    0.00    0.37 ^ clkbuf_2_0_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     1   22.06    0.02    0.05    0.42 ^ clkbuf_2_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_2_0_0_s00_axi_aclk_regs (net)
+                  0.02    0.01    0.42 ^ clkbuf_2_0_1_s00_axi_aclk_regs/A (CLKBUF_X3)
+     2   33.30    0.03    0.06    0.48 ^ clkbuf_2_0_1_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_2_0_1_s00_axi_aclk_regs (net)
+                  0.03    0.00    0.48 ^ clkbuf_3_0_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     2   27.77    0.02    0.06    0.54 ^ clkbuf_3_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_3_0_0_s00_axi_aclk_regs (net)
+                  0.02    0.00    0.54 ^ clkbuf_4_0_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     4   37.95    0.03    0.06    0.61 ^ clkbuf_4_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_4_0_0_s00_axi_aclk_regs (net)
+                  0.03    0.00    0.61 ^ clkbuf_6_0_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+    16   59.66    0.05    0.08    0.69 ^ clkbuf_6_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_6_0_0_s00_axi_aclk_regs (net)
+                  0.05    0.00    0.70 ^ clkbuf_10_2_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     6   17.81    0.02    0.06    0.75 ^ clkbuf_10_2_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_10_2_0_s00_axi_aclk_regs (net)
+                  0.02    0.00    0.75 ^ clkbuf_leaf_13709_s00_axi_aclk_regs/A (CLKBUF_X3)
+     7    9.04    0.01    0.04    0.79 ^ clkbuf_leaf_13709_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_leaf_13709_s00_axi_aclk_regs (net)
+                  0.01    0.00    0.79 ^ cnn_core.datapath.controller.weight_addr_rg[11]$_DFFE_PN0P_/CK (DFFR_X1)
+     2    2.47    0.01    0.07    0.86 ^ cnn_core.datapath.controller.weight_addr_rg[11]$_DFFE_PN0P_/QN (DFFR_X1)
+                                         _000038_ (net)
+                  0.01    0.00    0.86 ^ hold106334/A (BUF_X1)
+     1    1.94    0.01    0.02    0.88 ^ hold106334/Z (BUF_X1)
+                                         net106333 (net)
+                  0.01    0.00    0.88 ^ _886120_/A1 (OAI33_X1)
+     1    2.05    0.01    0.01    0.90 v _886120_/ZN (OAI33_X1)
+                                         cnn_core.datapath.weight_ram.gen_ram[3].macro_ce (net)
+                  0.01    0.00    0.90 v hold111087/A (BUF_X1)
+     1    1.68    0.01    0.03    0.92 v hold111087/Z (BUF_X1)
+                                         net111086 (net)
+                  0.01    0.00    0.92 v hold106335/A (BUF_X1)
+     1    1.64    0.01    0.02    0.95 v hold106335/Z (BUF_X1)
+                                         net106334 (net)
+                  0.01    0.00    0.95 v hold111088/A (BUF_X1)
+     1    5.71    0.01    0.03    0.98 v hold111088/Z (BUF_X1)
+                                         net111087 (net)
+                  0.01    0.00    0.98 v cnn_core.datapath.weight_ram.gen_ram[3].u_ram/ce_in (fakeram45_1024x32)
+                                  0.98   data arrival time
+
+                          0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock source latency
+     1   14.69    0.00    0.00    0.00 ^ s00_axi_aclk (in)
+                                         s00_axi_aclk (net)
+                  0.00    0.00    0.00 ^ wire106333/A (BUF_X8)
+     2   55.46    0.01    0.02    0.02 ^ wire106333/Z (BUF_X8)
+                                         net106332 (net)
+                  0.01    0.00    0.02 ^ delaybuf_0_core_clock/A (CLKBUF_X3)
+     1    1.53    0.01    0.03    0.05 ^ delaybuf_0_core_clock/Z (CLKBUF_X3)
+                                         delaynet_0_core_clock (net)
+                  0.01    0.00    0.05 ^ delaybuf_1_core_clock/A (CLKBUF_X3)
+     1    1.58    0.01    0.03    0.08 ^ delaybuf_1_core_clock/Z (CLKBUF_X3)
+                                         delaynet_1_core_clock (net)
+                  0.01    0.00    0.08 ^ delaybuf_2_core_clock/A (CLKBUF_X3)
+     1    1.57    0.01    0.03    0.10 ^ delaybuf_2_core_clock/Z (CLKBUF_X3)
+                                         delaynet_2_core_clock (net)
+                  0.01    0.00    0.10 ^ delaybuf_3_core_clock/A (CLKBUF_X3)
+     1    1.51    0.01    0.03    0.13 ^ delaybuf_3_core_clock/Z (CLKBUF_X3)
+                                         delaynet_3_core_clock (net)
+                  0.01    0.00    0.13 ^ delaybuf_4_core_clock/A (CLKBUF_X3)
+     1    1.74    0.01    0.03    0.15 ^ delaybuf_4_core_clock/Z (CLKBUF_X3)
+                                         delaynet_4_core_clock (net)
+                  0.01    0.00    0.15 ^ delaybuf_5_core_clock/A (CLKBUF_X3)
+     1    1.57    0.01    0.03    0.18 ^ delaybuf_5_core_clock/Z (CLKBUF_X3)
+                                         delaynet_5_core_clock (net)
+                  0.01    0.00    0.18 ^ delaybuf_6_core_clock/A (CLKBUF_X3)
+     1    1.80    0.01    0.03    0.20 ^ delaybuf_6_core_clock/Z (CLKBUF_X3)
+                                         delaynet_6_core_clock (net)
+                  0.01    0.00    0.20 ^ delaybuf_7_core_clock/A (CLKBUF_X3)
+     1    1.68    0.01    0.03    0.23 ^ delaybuf_7_core_clock/Z (CLKBUF_X3)
+                                         delaynet_7_core_clock (net)
+                  0.01    0.00    0.23 ^ delaybuf_8_core_clock/A (CLKBUF_X3)
+     1    1.43    0.01    0.03    0.25 ^ delaybuf_8_core_clock/Z (CLKBUF_X3)
+                                         delaynet_8_core_clock (net)
+                  0.01    0.00    0.25 ^ delaybuf_9_core_clock/A (CLKBUF_X1)
+     1    1.63    0.01    0.03    0.28 ^ delaybuf_9_core_clock/Z (CLKBUF_X1)
+                                         delaynet_9_core_clock (net)
+                  0.01    0.00    0.28 ^ delaybuf_10_core_clock/A (CLKBUF_X3)
+     1    1.20    0.01    0.03    0.31 ^ delaybuf_10_core_clock/Z (CLKBUF_X3)
+                                         delaynet_10_core_clock (net)
+                  0.01    0.00    0.31 ^ delaybuf_11_core_clock/A (CLKBUF_X1)
+     1    1.91    0.01    0.03    0.34 ^ delaybuf_11_core_clock/Z (CLKBUF_X1)
+                                         delaynet_11_core_clock (net)
+                  0.01    0.00    0.34 ^ delaybuf_12_core_clock/A (CLKBUF_X3)
+     1    1.04    0.01    0.03    0.36 ^ delaybuf_12_core_clock/Z (CLKBUF_X3)
+                                         delaynet_12_core_clock (net)
+                  0.01    0.00    0.36 ^ delaybuf_13_core_clock/A (CLKBUF_X1)
+     1    2.07    0.01    0.03    0.39 ^ delaybuf_13_core_clock/Z (CLKBUF_X1)
+                                         delaynet_13_core_clock (net)
+                  0.01    0.00    0.39 ^ delaybuf_14_core_clock/A (CLKBUF_X3)
+     1    1.34    0.01    0.03    0.42 ^ delaybuf_14_core_clock/Z (CLKBUF_X3)
+                                         delaynet_14_core_clock (net)
+                  0.01    0.00    0.42 ^ delaybuf_15_core_clock/A (CLKBUF_X1)
+     1    1.99    0.01    0.03    0.44 ^ delaybuf_15_core_clock/Z (CLKBUF_X1)
+                                         delaynet_15_core_clock (net)
+                  0.01    0.00    0.44 ^ delaybuf_16_core_clock/A (CLKBUF_X3)
+     1    1.19    0.01    0.03    0.47 ^ delaybuf_16_core_clock/Z (CLKBUF_X3)
+                                         delaynet_16_core_clock (net)
+                  0.01    0.00    0.47 ^ delaybuf_17_core_clock/A (CLKBUF_X1)
+     1    1.83    0.01    0.03    0.50 ^ delaybuf_17_core_clock/Z (CLKBUF_X1)
+                                         delaynet_17_core_clock (net)
+                  0.01    0.00    0.50 ^ delaybuf_18_core_clock/A (CLKBUF_X3)
+     1    1.74    0.01    0.03    0.52 ^ delaybuf_18_core_clock/Z (CLKBUF_X3)
+                                         delaynet_18_core_clock (net)
+                  0.01    0.00    0.52 ^ delaybuf_19_core_clock/A (CLKBUF_X1)
+     1    2.29    0.01    0.03    0.55 ^ delaybuf_19_core_clock/Z (CLKBUF_X1)
+                                         delaynet_19_core_clock (net)
+                  0.01    0.00    0.55 ^ delaybuf_20_core_clock/A (CLKBUF_X3)
+     1    0.94    0.01    0.03    0.58 ^ delaybuf_20_core_clock/Z (CLKBUF_X3)
+                                         delaynet_20_core_clock (net)
+                  0.01    0.00    0.58 ^ delaybuf_21_core_clock/A (CLKBUF_X1)
+     1    1.61    0.01    0.03    0.61 ^ delaybuf_21_core_clock/Z (CLKBUF_X1)
+                                         delaynet_21_core_clock (net)
+                  0.01    0.00    0.61 ^ delaybuf_22_core_clock/A (CLKBUF_X3)
+     1    0.94    0.01    0.03    0.63 ^ delaybuf_22_core_clock/Z (CLKBUF_X3)
+                                         delaynet_22_core_clock (net)
+                  0.01    0.00    0.63 ^ delaybuf_23_core_clock/A (CLKBUF_X1)
+     1    2.31    0.01    0.03    0.66 ^ delaybuf_23_core_clock/Z (CLKBUF_X1)
+                                         delaynet_23_core_clock (net)
+                  0.01    0.00    0.66 ^ delaybuf_24_core_clock/A (CLKBUF_X3)
+     1    0.93    0.01    0.03    0.69 ^ delaybuf_24_core_clock/Z (CLKBUF_X3)
+                                         delaynet_24_core_clock (net)
+                  0.01    0.00    0.69 ^ delaybuf_25_core_clock/A (CLKBUF_X1)
+     1    0.81    0.01    0.02    0.71 ^ delaybuf_25_core_clock/Z (CLKBUF_X1)
+                                         delaynet_25_core_clock (net)
+                  0.01    0.00    0.71 ^ delaybuf_26_core_clock/A (CLKBUF_X1)
+     1    1.09    0.01    0.03    0.74 ^ delaybuf_26_core_clock/Z (CLKBUF_X1)
+                                         delaynet_26_core_clock (net)
+                  0.01    0.00    0.74 ^ delaybuf_27_core_clock/A (CLKBUF_X1)
+     1    1.89    0.01    0.03    0.77 ^ delaybuf_27_core_clock/Z (CLKBUF_X1)
+                                         delaynet_27_core_clock (net)
+                  0.01    0.00    0.77 ^ clkbuf_0_s00_axi_aclk/A (CLKBUF_X3)
+     2   14.78    0.01    0.04    0.81 ^ clkbuf_0_s00_axi_aclk/Z (CLKBUF_X3)
+                                         clknet_0_s00_axi_aclk (net)
+                  0.01    0.00    0.81 ^ clkbuf_1_1__f_s00_axi_aclk/A (CLKBUF_X3)
+     2   59.93    0.04    0.07    0.88 ^ clkbuf_1_1__f_s00_axi_aclk/Z (CLKBUF_X3)
+                                         clknet_1_1__leaf_s00_axi_aclk (net)
+                  0.07    0.01    0.89 ^ cnn_core.datapath.weight_ram.gen_ram[3].u_ram/clk (fakeram45_1024x32)
+                          0.00    0.89   clock reconvergence pessimism
+                          0.05    0.94   library hold time
+                                  0.94   data required time
+-----------------------------------------------------------------------------
+                                  0.94   data required time
+                                 -0.98   data arrival time
+-----------------------------------------------------------------------------
+                                  0.03   slack (MET)
+
+
+
+==========================================================================
+finish report_checks -path_delay max
+--------------------------------------------------------------------------
+Startpoint: s00_axi_aresetn (input port clocked by core_clock)
+Endpoint: cnn_core.datapath.feature_reader.window_reg[6][8]$_DFFE_PN0P_
+          (recovery check against rising-edge clock core_clock)
+Path Group: asynchronous
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (propagated)
+                          4.00    4.00 ^ input external delay
+     1    1.11    0.00    0.00    4.00 ^ s00_axi_aresetn (in)
+                                         s00_axi_aresetn (net)
+                  0.00    0.00    4.00 ^ input7/A (BUF_X1)
+     4   38.58    0.08    0.09    4.09 ^ input7/Z (BUF_X1)
+                                         net6 (net)
+                  0.09    0.02    4.12 ^ place105156/A (BUF_X1)
+     3   24.24    0.06    0.09    4.20 ^ place105156/Z (BUF_X1)
+                                         net105155 (net)
+                  0.06    0.00    4.20 ^ place105149/A (BUF_X4)
+    47  102.77    0.05    0.07    4.27 ^ place105149/Z (BUF_X4)
+                                         net105148 (net)
+                  0.07    0.03    4.30 ^ place105148/A (BUF_X2)
+     4   30.88    0.03    0.06    4.36 ^ place105148/Z (BUF_X2)
+                                         net105147 (net)
+                  0.04    0.02    4.38 ^ place105103/A (BUF_X2)
+    21   66.48    0.07    0.10    4.48 ^ place105103/Z (BUF_X2)
+                                         net105102 (net)
+                  0.08    0.01    4.49 ^ place105102/A (BUF_X2)
+    29   67.11    0.07    0.10    4.59 ^ place105102/Z (BUF_X2)
+                                         net105101 (net)
+                  0.08    0.01    4.60 ^ place105101/A (BUF_X4)
+    50  115.54    0.05    0.07    4.67 ^ place105101/Z (BUF_X4)
+                                         net105100 (net)
+                  0.07    0.03    4.70 ^ place105100/A (BUF_X4)
+    49  109.69    0.05    0.07    4.77 ^ place105100/Z (BUF_X4)
+                                         net105099 (net)
+                  0.07    0.03    4.81 ^ place105099/A (BUF_X2)
+    38   87.87    0.10    0.12    4.93 ^ place105099/Z (BUF_X2)
+                                         net105098 (net)
+                  0.10    0.01    4.94 ^ place105097/A (BUF_X2)
+    35   84.93    0.09    0.12    5.06 ^ place105097/Z (BUF_X2)
+                                         net105096 (net)
+                  0.10    0.02    5.09 ^ cnn_core.datapath.feature_reader.window_reg[6][8]$_DFFE_PN0P_/RN (DFFR_X1)
+                                  5.09   data arrival time
+
+                         20.00   20.00   clock core_clock (rise edge)
+                          0.00   20.00   clock source latency
+     1   14.69    0.00    0.00   20.00 ^ s00_axi_aclk (in)
+                                         s00_axi_aclk (net)
+                  0.00    0.00   20.00 ^ wire106333/A (BUF_X8)
+     2   55.46    0.01    0.02   20.02 ^ wire106333/Z (BUF_X8)
+                                         net106332 (net)
+                  0.03    0.02   20.05 ^ wire106332/A (BUF_X16)
+     1   48.43    0.01    0.03   20.07 ^ wire106332/Z (BUF_X16)
+                                         net106331 (net)
+                  0.02    0.02   20.09 ^ wire106331/A (BUF_X16)
+     1   60.58    0.01    0.03   20.12 ^ wire106331/Z (BUF_X16)
+                                         net106330 (net)
+                  0.03    0.02   20.14 ^ clkbuf_regs_0_core_clock/A (CLKBUF_X3)
+     1    1.55    0.01    0.03   20.17 ^ clkbuf_regs_0_core_clock/Z (CLKBUF_X3)
+                                         s00_axi_aclk_regs (net)
+                  0.01    0.00   20.17 ^ clkbuf_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     2   43.91    0.03    0.06   20.23 ^ clkbuf_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_0_s00_axi_aclk_regs (net)
+                  0.03    0.00   20.24 ^ clkbuf_1_0_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     1   26.92    0.02    0.06   20.30 ^ clkbuf_1_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_1_0_0_s00_axi_aclk_regs (net)
+                  0.02    0.01   20.30 ^ clkbuf_1_0_1_s00_axi_aclk_regs/A (CLKBUF_X3)
+     2   36.47    0.03    0.06   20.36 ^ clkbuf_1_0_1_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_1_0_1_s00_axi_aclk_regs (net)
+                  0.03    0.00   20.37 ^ clkbuf_2_0_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     1   22.06    0.02    0.05   20.42 ^ clkbuf_2_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_2_0_0_s00_axi_aclk_regs (net)
+                  0.02    0.01   20.42 ^ clkbuf_2_0_1_s00_axi_aclk_regs/A (CLKBUF_X3)
+     2   33.30    0.03    0.06   20.48 ^ clkbuf_2_0_1_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_2_0_1_s00_axi_aclk_regs (net)
+                  0.03    0.00   20.49 ^ clkbuf_3_1_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     2   37.62    0.03    0.06   20.55 ^ clkbuf_3_1_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_3_1_0_s00_axi_aclk_regs (net)
+                  0.03    0.01   20.55 ^ clkbuf_4_3_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     4   61.90    0.05    0.08   20.64 ^ clkbuf_4_3_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_4_3_0_s00_axi_aclk_regs (net)
+                  0.05    0.01   20.64 ^ clkbuf_6_13_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+    16   94.21    0.07    0.11   20.75 ^ clkbuf_6_13_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_6_13_0_s00_axi_aclk_regs (net)
+                  0.07    0.01   20.76 ^ clkbuf_10_212_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     7   32.59    0.03    0.07   20.84 ^ clkbuf_10_212_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_10_212_0_s00_axi_aclk_regs (net)
+                  0.03    0.00   20.84 ^ clkbuf_leaf_12423_s00_axi_aclk_regs/A (CLKBUF_X3)
+     5    6.95    0.01    0.04   20.88 ^ clkbuf_leaf_12423_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_leaf_12423_s00_axi_aclk_regs (net)
+                  0.01    0.00   20.88 ^ cnn_core.datapath.feature_reader.window_reg[6][8]$_DFFE_PN0P_/CK (DFFR_X1)
+                          0.00   20.88   clock reconvergence pessimism
+                          0.04   20.92   library recovery time
+                                 20.92   data required time
+-----------------------------------------------------------------------------
+                                 20.92   data required time
+                                 -5.09   data arrival time
+-----------------------------------------------------------------------------
+                                 15.83   slack (MET)
+
+
+Startpoint: s00_axi_wvalid (input port clocked by core_clock)
+Endpoint: myip_v1_0_S00_AXI_inst.axi_rdata[30]$_SDFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (propagated)
+                          4.00    4.00 ^ input external delay
+     1    1.17    0.00    0.00    4.00 ^ s00_axi_wvalid (in)
+                                         s00_axi_wvalid (net)
+                  0.00    0.00    4.00 ^ input50/A (BUF_X1)
+     2    2.24    0.01    0.02    4.02 ^ input50/Z (BUF_X1)
+                                         net49 (net)
+                  0.01    0.00    4.02 ^ _516406_/A2 (AND4_X1)
+     2   29.99    0.07    0.12    4.14 ^ _516406_/ZN (AND4_X1)
+                                         _112529_ (net)
+                  0.07    0.02    4.16 ^ place104310/A (BUF_X2)
+     7   53.94    0.05    0.07    4.22 ^ place104310/Z (BUF_X2)
+                                         net104309 (net)
+                  0.08    0.04    4.27 ^ _516408_/A2 (NAND2_X4)
+    11   75.69    0.03    0.05    4.32 v _516408_/ZN (NAND2_X4)
+                                         _112531_ (net)
+                  0.08    0.06    4.37 v _517382_/A1 (NOR4_X4)
+     3   12.99    0.06    0.10    4.47 ^ _517382_/ZN (NOR4_X4)
+                                         _113447_ (net)
+                  0.06    0.00    4.47 ^ place103630/A (BUF_X2)
+     3   92.62    0.06    0.07    4.54 ^ place103630/Z (BUF_X2)
+                                         net103629 (net)
+                  0.16    0.11    4.66 ^ _518065_/A2 (OAI22_X4)
+     7   41.35    0.05    0.07    4.73 v _518065_/ZN (OAI22_X4)
+                                         _114130_ (net)
+                  0.05    0.00    4.73 v place103199/A (BUF_X1)
+     1    9.52    0.01    0.06    4.79 v place103199/Z (BUF_X1)
+                                         net103198 (net)
+                  0.01    0.00    4.79 v wire110350/A (BUF_X4)
+     1   60.02    0.01    0.03    4.82 v wire110350/Z (BUF_X4)
+                                         net110349 (net)
+                  0.06    0.05    4.86 v place103198/A (BUF_X1)
+     2   41.64    0.04    0.08    4.94 v place103198/Z (BUF_X1)
+                                         net103197 (net)
+                  0.06    0.03    4.98 v place103197/A (BUF_X2)
+     7   51.56    0.02    0.07    5.04 v place103197/Z (BUF_X2)
+                                         net103196 (net)
+                  0.04    0.02    5.06 v _518622_/A2 (NOR2_X1)
+     2    3.95    0.03    0.05    5.12 ^ _518622_/ZN (NOR2_X1)
+                                         _114687_ (net)
+                  0.03    0.00    5.12 ^ place98088/A (BUF_X2)
+     7   36.22    0.04    0.06    5.18 ^ place98088/Z (BUF_X2)
+                                         net98087 (net)
+                  0.04    0.00    5.18 ^ _518623_/A2 (NOR2_X1)
+     2    9.18    0.02    0.03    5.21 v _518623_/ZN (NOR2_X1)
+                                         _114688_ (net)
+                  0.02    0.00    5.21 v _518624_/C1 (AOI221_X2)
+     2    8.69    0.06    0.07    5.28 ^ _518624_/ZN (AOI221_X2)
+                                         _114689_ (net)
+                  0.06    0.00    5.28 ^ place86233/A (BUF_X4)
+    29  146.23    0.08    0.10    5.38 ^ place86233/Z (BUF_X4)
+                                         net86232 (net)
+                  0.09    0.04    5.42 ^ place86232/A (BUF_X2)
+    12   46.98    0.05    0.07    5.49 ^ place86232/Z (BUF_X2)
+                                         net86231 (net)
+                  0.06    0.02    5.51 ^ place86231/A (BUF_X2)
+    12   59.83    0.06    0.08    5.60 ^ place86231/Z (BUF_X2)
+                                         net86230 (net)
+                  0.07    0.02    5.62 ^ place86227/A (BUF_X4)
+    33  107.48    0.05    0.07    5.69 ^ place86227/Z (BUF_X4)
+                                         net86226 (net)
+                  0.07    0.03    5.72 ^ place86226/A (BUF_X4)
+    45  126.79    0.06    0.08    5.80 ^ place86226/Z (BUF_X4)
+                                         net86225 (net)
+                  0.07    0.02    5.82 ^ place86225/A (BUF_X1)
+    12   32.58    0.07    0.11    5.93 ^ place86225/Z (BUF_X1)
+                                         net86224 (net)
+                  0.07    0.00    5.93 ^ _519333_/C1 (AOI222_X1)
+     1    1.21    0.03    0.04    5.97 v _519333_/ZN (AOI222_X1)
+                                         _115398_ (net)
+                  0.03    0.00    5.97 v _519342_/A2 (AND4_X1)
+     1    3.32    0.01    0.05    6.02 v _519342_/ZN (AND4_X1)
+                                         _115407_ (net)
+                  0.01    0.00    6.02 v _519343_/C2 (OAI222_X1)
+     2    6.90    0.07    0.08    6.10 ^ _519343_/ZN (OAI222_X1)
+                                         _115408_ (net)
+                  0.07    0.00    6.10 ^ _519344_/A2 (OR2_X1)
+     1   30.98    0.07    0.10    6.20 ^ _519344_/ZN (OR2_X1)
+                                         _115409_ (net)
+                  0.07    0.02    6.22 ^ place71787/A (BUF_X1)
+     2   52.36    0.11    0.13    6.35 ^ place71787/Z (BUF_X1)
+                                         net71786 (net)
+                  0.12    0.04    6.39 ^ _519345_/C2 (AOI221_X1)
+     1    3.73    0.03    0.03    6.42 v _519345_/ZN (AOI221_X1)
+                                         _115410_ (net)
+                  0.03    0.00    6.42 v _519346_/C2 (OAI211_X2)
+     1    1.96    0.02    0.04    6.46 ^ _519346_/ZN (OAI211_X2)
+                                         _115411_ (net)
+                  0.02    0.00    6.46 ^ _521756_/B1 (OAI33_X1)
+     1    1.96    0.03    0.03    6.49 v _521756_/ZN (OAI33_X1)
+                                         _117821_ (net)
+                  0.03    0.00    6.49 v place70356/A (BUF_X2)
+     2   53.63    0.02    0.05    6.54 v place70356/Z (BUF_X2)
+                                         net70355 (net)
+                  0.06    0.05    6.58 v _521757_/A (INV_X1)
+     5   34.03    0.07    0.11    6.70 ^ _521757_/ZN (INV_X1)
+                                         _117822_ (net)
+                  0.07    0.00    6.70 ^ _525034_/A2 (AOI22_X1)
+     1    1.53    0.03    0.02    6.72 v _525034_/ZN (AOI22_X1)
+                                         _121099_ (net)
+                  0.03    0.00    6.72 v _531245_/A1 (AND4_X1)
+     1    1.92    0.01    0.04    6.76 v _531245_/ZN (AND4_X1)
+                                         _127310_ (net)
+                  0.01    0.00    6.76 v _531711_/B1 (AOI221_X4)
+     2   65.34    0.02    0.13    6.89 ^ _531711_/ZN (AOI221_X4)
+                                         _127776_ (net)
+                  0.09    0.07    6.96 ^ place69476/A (BUF_X1)
+    16   29.69    0.07    0.09    7.05 ^ place69476/Z (BUF_X1)
+                                         net69475 (net)
+                  0.07    0.01    7.06 ^ _531712_/A2 (OR2_X1)
+     1    1.24    0.01    0.04    7.10 ^ _531712_/ZN (OR2_X1)
+                                         _004115_ (net)
+                  0.01    0.00    7.10 ^ myip_v1_0_S00_AXI_inst.axi_rdata[30]$_SDFFE_PN0P_/D (DFF_X1)
+                                  7.10   data arrival time
+
+                         20.00   20.00   clock core_clock (rise edge)
+                          0.00   20.00   clock source latency
+     1   14.69    0.00    0.00   20.00 ^ s00_axi_aclk (in)
+                                         s00_axi_aclk (net)
+                  0.00    0.00   20.00 ^ wire106333/A (BUF_X8)
+     2   55.46    0.01    0.02   20.02 ^ wire106333/Z (BUF_X8)
+                                         net106332 (net)
+                  0.03    0.02   20.05 ^ wire106332/A (BUF_X16)
+     1   48.43    0.01    0.03   20.07 ^ wire106332/Z (BUF_X16)
+                                         net106331 (net)
+                  0.02    0.02   20.09 ^ wire106331/A (BUF_X16)
+     1   60.58    0.01    0.03   20.12 ^ wire106331/Z (BUF_X16)
+                                         net106330 (net)
+                  0.03    0.02   20.14 ^ clkbuf_regs_0_core_clock/A (CLKBUF_X3)
+     1    1.55    0.01    0.03   20.17 ^ clkbuf_regs_0_core_clock/Z (CLKBUF_X3)
+                                         s00_axi_aclk_regs (net)
+                  0.01    0.00   20.17 ^ clkbuf_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     2   43.91    0.03    0.06   20.23 ^ clkbuf_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_0_s00_axi_aclk_regs (net)
+                  0.03    0.00   20.24 ^ clkbuf_1_0_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     1   26.92    0.02    0.06   20.30 ^ clkbuf_1_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_1_0_0_s00_axi_aclk_regs (net)
+                  0.02    0.01   20.30 ^ clkbuf_1_0_1_s00_axi_aclk_regs/A (CLKBUF_X3)
+     2   36.47    0.03    0.06   20.36 ^ clkbuf_1_0_1_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_1_0_1_s00_axi_aclk_regs (net)
+                  0.03    0.00   20.37 ^ clkbuf_2_0_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     1   22.06    0.02    0.05   20.42 ^ clkbuf_2_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_2_0_0_s00_axi_aclk_regs (net)
+                  0.02    0.01   20.42 ^ clkbuf_2_0_1_s00_axi_aclk_regs/A (CLKBUF_X3)
+     2   33.30    0.03    0.06   20.48 ^ clkbuf_2_0_1_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_2_0_1_s00_axi_aclk_regs (net)
+                  0.03    0.00   20.48 ^ clkbuf_3_0_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     2   27.77    0.02    0.06   20.54 ^ clkbuf_3_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_3_0_0_s00_axi_aclk_regs (net)
+                  0.02    0.00   20.54 ^ clkbuf_4_0_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     4   37.95    0.03    0.06   20.61 ^ clkbuf_4_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_4_0_0_s00_axi_aclk_regs (net)
+                  0.03    0.00   20.61 ^ clkbuf_6_1_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+    16   63.32    0.05    0.08   20.69 ^ clkbuf_6_1_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_6_1_0_s00_axi_aclk_regs (net)
+                  0.05    0.01   20.70 ^ clkbuf_10_21_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+    11   29.81    0.03    0.07   20.77 ^ clkbuf_10_21_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_10_21_0_s00_axi_aclk_regs (net)
+                  0.03    0.00   20.77 ^ clkbuf_leaf_13225_s00_axi_aclk_regs/A (CLKBUF_X3)
+     8    9.88    0.01    0.04   20.81 ^ clkbuf_leaf_13225_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_leaf_13225_s00_axi_aclk_regs (net)
+                  0.01    0.00   20.81 ^ myip_v1_0_S00_AXI_inst.axi_rdata[30]$_SDFFE_PN0P_/CK (DFF_X1)
+                          0.00   20.81   clock reconvergence pessimism
+                         -0.03   20.78   library setup time
+                                 20.78   data required time
+-----------------------------------------------------------------------------
+                                 20.78   data required time
+                                 -7.10   data arrival time
+-----------------------------------------------------------------------------
+                                 13.68   slack (MET)
+
+
+
+==========================================================================
+finish report_checks -unconstrained
+--------------------------------------------------------------------------
+Startpoint: s00_axi_aresetn (input port clocked by core_clock)
+Endpoint: cnn_core.datapath.feature_reader.window_reg[6][8]$_DFFE_PN0P_
+          (recovery check against rising-edge clock core_clock)
+Path Group: asynchronous
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (propagated)
+                          4.00    4.00 ^ input external delay
+     1    1.11    0.00    0.00    4.00 ^ s00_axi_aresetn (in)
+                                         s00_axi_aresetn (net)
+                  0.00    0.00    4.00 ^ input7/A (BUF_X1)
+     4   38.58    0.08    0.09    4.09 ^ input7/Z (BUF_X1)
+                                         net6 (net)
+                  0.09    0.02    4.12 ^ place105156/A (BUF_X1)
+     3   24.24    0.06    0.09    4.20 ^ place105156/Z (BUF_X1)
+                                         net105155 (net)
+                  0.06    0.00    4.20 ^ place105149/A (BUF_X4)
+    47  102.77    0.05    0.07    4.27 ^ place105149/Z (BUF_X4)
+                                         net105148 (net)
+                  0.07    0.03    4.30 ^ place105148/A (BUF_X2)
+     4   30.88    0.03    0.06    4.36 ^ place105148/Z (BUF_X2)
+                                         net105147 (net)
+                  0.04    0.02    4.38 ^ place105103/A (BUF_X2)
+    21   66.48    0.07    0.10    4.48 ^ place105103/Z (BUF_X2)
+                                         net105102 (net)
+                  0.08    0.01    4.49 ^ place105102/A (BUF_X2)
+    29   67.11    0.07    0.10    4.59 ^ place105102/Z (BUF_X2)
+                                         net105101 (net)
+                  0.08    0.01    4.60 ^ place105101/A (BUF_X4)
+    50  115.54    0.05    0.07    4.67 ^ place105101/Z (BUF_X4)
+                                         net105100 (net)
+                  0.07    0.03    4.70 ^ place105100/A (BUF_X4)
+    49  109.69    0.05    0.07    4.77 ^ place105100/Z (BUF_X4)
+                                         net105099 (net)
+                  0.07    0.03    4.81 ^ place105099/A (BUF_X2)
+    38   87.87    0.10    0.12    4.93 ^ place105099/Z (BUF_X2)
+                                         net105098 (net)
+                  0.10    0.01    4.94 ^ place105097/A (BUF_X2)
+    35   84.93    0.09    0.12    5.06 ^ place105097/Z (BUF_X2)
+                                         net105096 (net)
+                  0.10    0.02    5.09 ^ cnn_core.datapath.feature_reader.window_reg[6][8]$_DFFE_PN0P_/RN (DFFR_X1)
+                                  5.09   data arrival time
+
+                         20.00   20.00   clock core_clock (rise edge)
+                          0.00   20.00   clock source latency
+     1   14.69    0.00    0.00   20.00 ^ s00_axi_aclk (in)
+                                         s00_axi_aclk (net)
+                  0.00    0.00   20.00 ^ wire106333/A (BUF_X8)
+     2   55.46    0.01    0.02   20.02 ^ wire106333/Z (BUF_X8)
+                                         net106332 (net)
+                  0.03    0.02   20.05 ^ wire106332/A (BUF_X16)
+     1   48.43    0.01    0.03   20.07 ^ wire106332/Z (BUF_X16)
+                                         net106331 (net)
+                  0.02    0.02   20.09 ^ wire106331/A (BUF_X16)
+     1   60.58    0.01    0.03   20.12 ^ wire106331/Z (BUF_X16)
+                                         net106330 (net)
+                  0.03    0.02   20.14 ^ clkbuf_regs_0_core_clock/A (CLKBUF_X3)
+     1    1.55    0.01    0.03   20.17 ^ clkbuf_regs_0_core_clock/Z (CLKBUF_X3)
+                                         s00_axi_aclk_regs (net)
+                  0.01    0.00   20.17 ^ clkbuf_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     2   43.91    0.03    0.06   20.23 ^ clkbuf_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_0_s00_axi_aclk_regs (net)
+                  0.03    0.00   20.24 ^ clkbuf_1_0_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     1   26.92    0.02    0.06   20.30 ^ clkbuf_1_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_1_0_0_s00_axi_aclk_regs (net)
+                  0.02    0.01   20.30 ^ clkbuf_1_0_1_s00_axi_aclk_regs/A (CLKBUF_X3)
+     2   36.47    0.03    0.06   20.36 ^ clkbuf_1_0_1_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_1_0_1_s00_axi_aclk_regs (net)
+                  0.03    0.00   20.37 ^ clkbuf_2_0_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     1   22.06    0.02    0.05   20.42 ^ clkbuf_2_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_2_0_0_s00_axi_aclk_regs (net)
+                  0.02    0.01   20.42 ^ clkbuf_2_0_1_s00_axi_aclk_regs/A (CLKBUF_X3)
+     2   33.30    0.03    0.06   20.48 ^ clkbuf_2_0_1_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_2_0_1_s00_axi_aclk_regs (net)
+                  0.03    0.00   20.49 ^ clkbuf_3_1_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     2   37.62    0.03    0.06   20.55 ^ clkbuf_3_1_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_3_1_0_s00_axi_aclk_regs (net)
+                  0.03    0.01   20.55 ^ clkbuf_4_3_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     4   61.90    0.05    0.08   20.64 ^ clkbuf_4_3_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_4_3_0_s00_axi_aclk_regs (net)
+                  0.05    0.01   20.64 ^ clkbuf_6_13_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+    16   94.21    0.07    0.11   20.75 ^ clkbuf_6_13_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_6_13_0_s00_axi_aclk_regs (net)
+                  0.07    0.01   20.76 ^ clkbuf_10_212_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     7   32.59    0.03    0.07   20.84 ^ clkbuf_10_212_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_10_212_0_s00_axi_aclk_regs (net)
+                  0.03    0.00   20.84 ^ clkbuf_leaf_12423_s00_axi_aclk_regs/A (CLKBUF_X3)
+     5    6.95    0.01    0.04   20.88 ^ clkbuf_leaf_12423_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_leaf_12423_s00_axi_aclk_regs (net)
+                  0.01    0.00   20.88 ^ cnn_core.datapath.feature_reader.window_reg[6][8]$_DFFE_PN0P_/CK (DFFR_X1)
+                          0.00   20.88   clock reconvergence pessimism
+                          0.04   20.92   library recovery time
+                                 20.92   data required time
+-----------------------------------------------------------------------------
+                                 20.92   data required time
+                                 -5.09   data arrival time
+-----------------------------------------------------------------------------
+                                 15.83   slack (MET)
+
+
+Startpoint: s00_axi_wvalid (input port clocked by core_clock)
+Endpoint: myip_v1_0_S00_AXI_inst.axi_rdata[30]$_SDFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (propagated)
+                          4.00    4.00 ^ input external delay
+     1    1.17    0.00    0.00    4.00 ^ s00_axi_wvalid (in)
+                                         s00_axi_wvalid (net)
+                  0.00    0.00    4.00 ^ input50/A (BUF_X1)
+     2    2.24    0.01    0.02    4.02 ^ input50/Z (BUF_X1)
+                                         net49 (net)
+                  0.01    0.00    4.02 ^ _516406_/A2 (AND4_X1)
+     2   29.99    0.07    0.12    4.14 ^ _516406_/ZN (AND4_X1)
+                                         _112529_ (net)
+                  0.07    0.02    4.16 ^ place104310/A (BUF_X2)
+     7   53.94    0.05    0.07    4.22 ^ place104310/Z (BUF_X2)
+                                         net104309 (net)
+                  0.08    0.04    4.27 ^ _516408_/A2 (NAND2_X4)
+    11   75.69    0.03    0.05    4.32 v _516408_/ZN (NAND2_X4)
+                                         _112531_ (net)
+                  0.08    0.06    4.37 v _517382_/A1 (NOR4_X4)
+     3   12.99    0.06    0.10    4.47 ^ _517382_/ZN (NOR4_X4)
+                                         _113447_ (net)
+                  0.06    0.00    4.47 ^ place103630/A (BUF_X2)
+     3   92.62    0.06    0.07    4.54 ^ place103630/Z (BUF_X2)
+                                         net103629 (net)
+                  0.16    0.11    4.66 ^ _518065_/A2 (OAI22_X4)
+     7   41.35    0.05    0.07    4.73 v _518065_/ZN (OAI22_X4)
+                                         _114130_ (net)
+                  0.05    0.00    4.73 v place103199/A (BUF_X1)
+     1    9.52    0.01    0.06    4.79 v place103199/Z (BUF_X1)
+                                         net103198 (net)
+                  0.01    0.00    4.79 v wire110350/A (BUF_X4)
+     1   60.02    0.01    0.03    4.82 v wire110350/Z (BUF_X4)
+                                         net110349 (net)
+                  0.06    0.05    4.86 v place103198/A (BUF_X1)
+     2   41.64    0.04    0.08    4.94 v place103198/Z (BUF_X1)
+                                         net103197 (net)
+                  0.06    0.03    4.98 v place103197/A (BUF_X2)
+     7   51.56    0.02    0.07    5.04 v place103197/Z (BUF_X2)
+                                         net103196 (net)
+                  0.04    0.02    5.06 v _518622_/A2 (NOR2_X1)
+     2    3.95    0.03    0.05    5.12 ^ _518622_/ZN (NOR2_X1)
+                                         _114687_ (net)
+                  0.03    0.00    5.12 ^ place98088/A (BUF_X2)
+     7   36.22    0.04    0.06    5.18 ^ place98088/Z (BUF_X2)
+                                         net98087 (net)
+                  0.04    0.00    5.18 ^ _518623_/A2 (NOR2_X1)
+     2    9.18    0.02    0.03    5.21 v _518623_/ZN (NOR2_X1)
+                                         _114688_ (net)
+                  0.02    0.00    5.21 v _518624_/C1 (AOI221_X2)
+     2    8.69    0.06    0.07    5.28 ^ _518624_/ZN (AOI221_X2)
+                                         _114689_ (net)
+                  0.06    0.00    5.28 ^ place86233/A (BUF_X4)
+    29  146.23    0.08    0.10    5.38 ^ place86233/Z (BUF_X4)
+                                         net86232 (net)
+                  0.09    0.04    5.42 ^ place86232/A (BUF_X2)
+    12   46.98    0.05    0.07    5.49 ^ place86232/Z (BUF_X2)
+                                         net86231 (net)
+                  0.06    0.02    5.51 ^ place86231/A (BUF_X2)
+    12   59.83    0.06    0.08    5.60 ^ place86231/Z (BUF_X2)
+                                         net86230 (net)
+                  0.07    0.02    5.62 ^ place86227/A (BUF_X4)
+    33  107.48    0.05    0.07    5.69 ^ place86227/Z (BUF_X4)
+                                         net86226 (net)
+                  0.07    0.03    5.72 ^ place86226/A (BUF_X4)
+    45  126.79    0.06    0.08    5.80 ^ place86226/Z (BUF_X4)
+                                         net86225 (net)
+                  0.07    0.02    5.82 ^ place86225/A (BUF_X1)
+    12   32.58    0.07    0.11    5.93 ^ place86225/Z (BUF_X1)
+                                         net86224 (net)
+                  0.07    0.00    5.93 ^ _519333_/C1 (AOI222_X1)
+     1    1.21    0.03    0.04    5.97 v _519333_/ZN (AOI222_X1)
+                                         _115398_ (net)
+                  0.03    0.00    5.97 v _519342_/A2 (AND4_X1)
+     1    3.32    0.01    0.05    6.02 v _519342_/ZN (AND4_X1)
+                                         _115407_ (net)
+                  0.01    0.00    6.02 v _519343_/C2 (OAI222_X1)
+     2    6.90    0.07    0.08    6.10 ^ _519343_/ZN (OAI222_X1)
+                                         _115408_ (net)
+                  0.07    0.00    6.10 ^ _519344_/A2 (OR2_X1)
+     1   30.98    0.07    0.10    6.20 ^ _519344_/ZN (OR2_X1)
+                                         _115409_ (net)
+                  0.07    0.02    6.22 ^ place71787/A (BUF_X1)
+     2   52.36    0.11    0.13    6.35 ^ place71787/Z (BUF_X1)
+                                         net71786 (net)
+                  0.12    0.04    6.39 ^ _519345_/C2 (AOI221_X1)
+     1    3.73    0.03    0.03    6.42 v _519345_/ZN (AOI221_X1)
+                                         _115410_ (net)
+                  0.03    0.00    6.42 v _519346_/C2 (OAI211_X2)
+     1    1.96    0.02    0.04    6.46 ^ _519346_/ZN (OAI211_X2)
+                                         _115411_ (net)
+                  0.02    0.00    6.46 ^ _521756_/B1 (OAI33_X1)
+     1    1.96    0.03    0.03    6.49 v _521756_/ZN (OAI33_X1)
+                                         _117821_ (net)
+                  0.03    0.00    6.49 v place70356/A (BUF_X2)
+     2   53.63    0.02    0.05    6.54 v place70356/Z (BUF_X2)
+                                         net70355 (net)
+                  0.06    0.05    6.58 v _521757_/A (INV_X1)
+     5   34.03    0.07    0.11    6.70 ^ _521757_/ZN (INV_X1)
+                                         _117822_ (net)
+                  0.07    0.00    6.70 ^ _525034_/A2 (AOI22_X1)
+     1    1.53    0.03    0.02    6.72 v _525034_/ZN (AOI22_X1)
+                                         _121099_ (net)
+                  0.03    0.00    6.72 v _531245_/A1 (AND4_X1)
+     1    1.92    0.01    0.04    6.76 v _531245_/ZN (AND4_X1)
+                                         _127310_ (net)
+                  0.01    0.00    6.76 v _531711_/B1 (AOI221_X4)
+     2   65.34    0.02    0.13    6.89 ^ _531711_/ZN (AOI221_X4)
+                                         _127776_ (net)
+                  0.09    0.07    6.96 ^ place69476/A (BUF_X1)
+    16   29.69    0.07    0.09    7.05 ^ place69476/Z (BUF_X1)
+                                         net69475 (net)
+                  0.07    0.01    7.06 ^ _531712_/A2 (OR2_X1)
+     1    1.24    0.01    0.04    7.10 ^ _531712_/ZN (OR2_X1)
+                                         _004115_ (net)
+                  0.01    0.00    7.10 ^ myip_v1_0_S00_AXI_inst.axi_rdata[30]$_SDFFE_PN0P_/D (DFF_X1)
+                                  7.10   data arrival time
+
+                         20.00   20.00   clock core_clock (rise edge)
+                          0.00   20.00   clock source latency
+     1   14.69    0.00    0.00   20.00 ^ s00_axi_aclk (in)
+                                         s00_axi_aclk (net)
+                  0.00    0.00   20.00 ^ wire106333/A (BUF_X8)
+     2   55.46    0.01    0.02   20.02 ^ wire106333/Z (BUF_X8)
+                                         net106332 (net)
+                  0.03    0.02   20.05 ^ wire106332/A (BUF_X16)
+     1   48.43    0.01    0.03   20.07 ^ wire106332/Z (BUF_X16)
+                                         net106331 (net)
+                  0.02    0.02   20.09 ^ wire106331/A (BUF_X16)
+     1   60.58    0.01    0.03   20.12 ^ wire106331/Z (BUF_X16)
+                                         net106330 (net)
+                  0.03    0.02   20.14 ^ clkbuf_regs_0_core_clock/A (CLKBUF_X3)
+     1    1.55    0.01    0.03   20.17 ^ clkbuf_regs_0_core_clock/Z (CLKBUF_X3)
+                                         s00_axi_aclk_regs (net)
+                  0.01    0.00   20.17 ^ clkbuf_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     2   43.91    0.03    0.06   20.23 ^ clkbuf_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_0_s00_axi_aclk_regs (net)
+                  0.03    0.00   20.24 ^ clkbuf_1_0_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     1   26.92    0.02    0.06   20.30 ^ clkbuf_1_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_1_0_0_s00_axi_aclk_regs (net)
+                  0.02    0.01   20.30 ^ clkbuf_1_0_1_s00_axi_aclk_regs/A (CLKBUF_X3)
+     2   36.47    0.03    0.06   20.36 ^ clkbuf_1_0_1_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_1_0_1_s00_axi_aclk_regs (net)
+                  0.03    0.00   20.37 ^ clkbuf_2_0_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     1   22.06    0.02    0.05   20.42 ^ clkbuf_2_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_2_0_0_s00_axi_aclk_regs (net)
+                  0.02    0.01   20.42 ^ clkbuf_2_0_1_s00_axi_aclk_regs/A (CLKBUF_X3)
+     2   33.30    0.03    0.06   20.48 ^ clkbuf_2_0_1_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_2_0_1_s00_axi_aclk_regs (net)
+                  0.03    0.00   20.48 ^ clkbuf_3_0_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     2   27.77    0.02    0.06   20.54 ^ clkbuf_3_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_3_0_0_s00_axi_aclk_regs (net)
+                  0.02    0.00   20.54 ^ clkbuf_4_0_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+     4   37.95    0.03    0.06   20.61 ^ clkbuf_4_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_4_0_0_s00_axi_aclk_regs (net)
+                  0.03    0.00   20.61 ^ clkbuf_6_1_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+    16   63.32    0.05    0.08   20.69 ^ clkbuf_6_1_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_6_1_0_s00_axi_aclk_regs (net)
+                  0.05    0.01   20.70 ^ clkbuf_10_21_0_s00_axi_aclk_regs/A (CLKBUF_X3)
+    11   29.81    0.03    0.07   20.77 ^ clkbuf_10_21_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_10_21_0_s00_axi_aclk_regs (net)
+                  0.03    0.00   20.77 ^ clkbuf_leaf_13225_s00_axi_aclk_regs/A (CLKBUF_X3)
+     8    9.88    0.01    0.04   20.81 ^ clkbuf_leaf_13225_s00_axi_aclk_regs/Z (CLKBUF_X3)
+                                         clknet_leaf_13225_s00_axi_aclk_regs (net)
+                  0.01    0.00   20.81 ^ myip_v1_0_S00_AXI_inst.axi_rdata[30]$_SDFFE_PN0P_/CK (DFF_X1)
+                          0.00   20.81   clock reconvergence pessimism
+                         -0.03   20.78   library setup time
+                                 20.78   data required time
+-----------------------------------------------------------------------------
+                                 20.78   data required time
+                                 -7.10   data arrival time
+-----------------------------------------------------------------------------
+                                 13.68   slack (MET)
+
+
+
+==========================================================================
+finish report_check_types -max_slew -max_cap -max_fanout -violators
+--------------------------------------------------------------------------
+
+==========================================================================
+finish max_slew_check_slack
+--------------------------------------------------------------------------
+0.035123515874147415
+
+==========================================================================
+finish max_slew_check_limit
+--------------------------------------------------------------------------
+0.1985349953174591
+
+==========================================================================
+finish max_slew_check_slack_limit
+--------------------------------------------------------------------------
+0.1769
+
+==========================================================================
+finish max_fanout_check_slack
+--------------------------------------------------------------------------
+1.0000000150474662e+30
+
+==========================================================================
+finish max_fanout_check_limit
+--------------------------------------------------------------------------
+1.0000000150474662e+30
+
+==========================================================================
+finish max_capacitance_check_slack
+--------------------------------------------------------------------------
+-0.714739978313446
+
+==========================================================================
+finish max_capacitance_check_limit
+--------------------------------------------------------------------------
+59.3567008972168
+
+==========================================================================
+finish max_capacitance_check_slack_limit
+--------------------------------------------------------------------------
+-0.0120
+
+==========================================================================
+finish max_slew_violation_count
+--------------------------------------------------------------------------
+max slew violation count 0
+
+==========================================================================
+finish max_fanout_violation_count
+--------------------------------------------------------------------------
+max fanout violation count 0
+
+==========================================================================
+finish max_cap_violation_count
+--------------------------------------------------------------------------
+max cap violation count 0
+
+==========================================================================
+finish setup_violation_count
+--------------------------------------------------------------------------
+setup violation count 0
+
+==========================================================================
+finish hold_violation_count
+--------------------------------------------------------------------------
+hold violation count 0
+
+==========================================================================
+finish report_checks -path_delay max reg to reg
+--------------------------------------------------------------------------
+Startpoint: cnn_core.datapath.controller.context_rg[11]$_DFFE_PN0P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: cnn_core.datapath.feature_reader.window_reg[31][9]$_DFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clock (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ s00_axi_aclk (in)
+   0.02    0.02 ^ wire106333/Z (BUF_X8)
+   0.05    0.07 ^ wire106332/Z (BUF_X16)
+   0.04    0.12 ^ wire106331/Z (BUF_X16)
+   0.06    0.17 ^ clkbuf_regs_0_core_clock/Z (CLKBUF_X3)
+   0.06    0.23 ^ clkbuf_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.06    0.30 ^ clkbuf_1_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.07    0.36 ^ clkbuf_1_0_1_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.06    0.42 ^ clkbuf_2_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.06    0.48 ^ clkbuf_2_0_1_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.06    0.54 ^ clkbuf_3_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.07    0.61 ^ clkbuf_4_1_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.12    0.73 ^ clkbuf_6_6_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.08    0.81 ^ clkbuf_10_111_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.04    0.86 ^ clkbuf_leaf_12410_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.00    0.86 ^ cnn_core.datapath.controller.context_rg[11]$_DFFE_PN0P_/CK (DFFR_X1)
+   0.21    1.06 ^ cnn_core.datapath.controller.context_rg[11]$_DFFE_PN0P_/Q (DFFR_X1)
+   0.12    1.18 ^ _891456_/CO (HA_X1)
+   0.11    1.29 ^ place104157/Z (BUF_X2)
+   0.08    1.37 v _503393_/ZN (INV_X1)
+   0.10    1.47 ^ _516393_/Z (MUX2_X1)
+   0.05    1.51 v _516399_/ZN (OAI22_X1)
+   0.09    1.61 v _887312_/CO (FA_X1)
+   0.10    1.71 ^ _508535_/ZN (XNOR2_X2)
+   0.05    1.76 v _508536_/ZN (INV_X1)
+   0.05    1.81 v _629236_/ZN (XNOR2_X1)
+   0.03    1.84 v wire106215/Z (BUF_X4)
+   0.14    1.98 v _629279_/ZN (OR3_X1)
+   0.15    2.13 ^ _629992_/ZN (NOR4_X4)
+   0.04    2.16 v _631088_/ZN (NOR4_X4)
+   0.09    2.25 v place90087/Z (BUF_X1)
+   0.11    2.37 v place90086/Z (BUF_X2)
+   0.09    2.46 v place90085/Z (BUF_X2)
+   0.10    2.56 ^ _631284_/ZN (NOR2_X4)
+   0.10    2.66 ^ place88232/Z (BUF_X4)
+   0.09    2.75 ^ place88224/Z (BUF_X4)
+   0.11    2.86 ^ place88223/Z (BUF_X4)
+   0.16    3.02 ^ place88222/Z (BUF_X4)
+   0.10    3.12 ^ place88221/Z (BUF_X4)
+   0.11    3.23 ^ place88218/Z (BUF_X4)
+   0.11    3.35 ^ place88217/Z (BUF_X4)
+   0.10    3.44 ^ place88216/Z (BUF_X4)
+   0.07    3.51 ^ place88215/Z (BUF_X1)
+   0.04    3.56 ^ max_cap107600/Z (BUF_X4)
+   0.09    3.65 ^ place88214/Z (BUF_X4)
+   0.09    3.74 v _687326_/Z (MUX2_X1)
+   0.06    3.80 v _687328_/Z (MUX2_X1)
+   0.08    3.88 ^ _687329_/ZN (AOI221_X1)
+   0.02    3.90 v _687337_/ZN (AOI21_X1)
+   0.12    4.03 ^ _687338_/ZN (AOI21_X1)
+   0.05    4.08 ^ place72638/Z (BUF_X1)
+   0.03    4.11 ^ wire106544/Z (BUF_X4)
+   0.06    4.17 v _756962_/ZN (AOI21_X1)
+   0.08    4.26 ^ _756966_/ZN (NOR4_X1)
+   0.05    4.31 v _756967_/ZN (NAND4_X1)
+   0.04    4.35 ^ _756977_/ZN (NOR4_X4)
+   0.14    4.48 ^ place69966/Z (BUF_X1)
+   0.14    4.63 ^ place69965/Z (BUF_X1)
+   0.04    4.67 v _756979_/ZN (OAI22_X1)
+   0.07    4.74 v _756980_/Z (MUX2_X1)
+   0.07    4.81 ^ _756981_/ZN (AOI221_X1)
+   0.08    4.89 ^ place69491/Z (BUF_X1)
+   0.05    4.94 v _756983_/ZN (OAI221_X1)
+   0.04    4.98 v _756984_/ZN (AND2_X1)
+   0.00    4.98 v cnn_core.datapath.feature_reader.window_reg[31][9]$_DFFE_PN0P_/D (DFFR_X1)
+           4.98   data arrival time
+
+  20.00   20.00   clock core_clock (rise edge)
+   0.00   20.00   clock source latency
+   0.00   20.00 ^ s00_axi_aclk (in)
+   0.02   20.02 ^ wire106333/Z (BUF_X8)
+   0.05   20.07 ^ wire106332/Z (BUF_X16)
+   0.04   20.12 ^ wire106331/Z (BUF_X16)
+   0.06   20.17 ^ clkbuf_regs_0_core_clock/Z (CLKBUF_X3)
+   0.06   20.23 ^ clkbuf_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.06   20.30 ^ clkbuf_1_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.07   20.36 ^ clkbuf_1_0_1_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.06   20.42 ^ clkbuf_2_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.06   20.48 ^ clkbuf_2_0_1_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.07   20.55 ^ clkbuf_3_1_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.09   20.64 ^ clkbuf_4_3_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.12   20.75 ^ clkbuf_6_13_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.08   20.83 ^ clkbuf_10_219_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.04   20.88 ^ clkbuf_leaf_1554_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.00   20.88 ^ cnn_core.datapath.feature_reader.window_reg[31][9]$_DFFE_PN0P_/CK (DFFR_X1)
+   0.00   20.88   clock reconvergence pessimism
+  -0.04   20.84   library setup time
+          20.84   data required time
+---------------------------------------------------------
+          20.84   data required time
+          -4.98   data arrival time
+---------------------------------------------------------
+          15.86   slack (MET)
+
+
+
+==========================================================================
+finish report_checks -path_delay min reg to reg
+--------------------------------------------------------------------------
+Startpoint: cnn_core.datapath.controller.weight_addr_rg[11]$_DFFE_PN0P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: cnn_core.datapath.weight_ram.gen_ram[3].u_ram
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clock (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ s00_axi_aclk (in)
+   0.02    0.02 ^ wire106333/Z (BUF_X8)
+   0.05    0.07 ^ wire106332/Z (BUF_X16)
+   0.04    0.12 ^ wire106331/Z (BUF_X16)
+   0.06    0.17 ^ clkbuf_regs_0_core_clock/Z (CLKBUF_X3)
+   0.06    0.23 ^ clkbuf_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.06    0.30 ^ clkbuf_1_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.07    0.36 ^ clkbuf_1_0_1_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.06    0.42 ^ clkbuf_2_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.06    0.48 ^ clkbuf_2_0_1_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.06    0.54 ^ clkbuf_3_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.07    0.61 ^ clkbuf_4_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.09    0.69 ^ clkbuf_6_0_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.06    0.75 ^ clkbuf_10_2_0_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.04    0.79 ^ clkbuf_leaf_13709_s00_axi_aclk_regs/Z (CLKBUF_X3)
+   0.00    0.79 ^ cnn_core.datapath.controller.weight_addr_rg[11]$_DFFE_PN0P_/CK (DFFR_X1)
+   0.07    0.86 ^ cnn_core.datapath.controller.weight_addr_rg[11]$_DFFE_PN0P_/QN (DFFR_X1)
+   0.02    0.88 ^ hold106334/Z (BUF_X1)
+   0.01    0.90 v _886120_/ZN (OAI33_X1)
+   0.03    0.92 v hold111087/Z (BUF_X1)
+   0.03    0.95 v hold106335/Z (BUF_X1)
+   0.03    0.98 v hold111088/Z (BUF_X1)
+   0.00    0.98 v cnn_core.datapath.weight_ram.gen_ram[3].u_ram/ce_in (fakeram45_1024x32)
+           0.98   data arrival time
+
+   0.00    0.00   clock core_clock (rise edge)
+   0.00    0.00   clock source latency
+   0.00    0.00 ^ s00_axi_aclk (in)
+   0.02    0.02 ^ wire106333/Z (BUF_X8)
+   0.03    0.05 ^ delaybuf_0_core_clock/Z (CLKBUF_X3)
+   0.03    0.08 ^ delaybuf_1_core_clock/Z (CLKBUF_X3)
+   0.03    0.10 ^ delaybuf_2_core_clock/Z (CLKBUF_X3)
+   0.03    0.13 ^ delaybuf_3_core_clock/Z (CLKBUF_X3)
+   0.03    0.15 ^ delaybuf_4_core_clock/Z (CLKBUF_X3)
+   0.03    0.18 ^ delaybuf_5_core_clock/Z (CLKBUF_X3)
+   0.03    0.20 ^ delaybuf_6_core_clock/Z (CLKBUF_X3)
+   0.03    0.23 ^ delaybuf_7_core_clock/Z (CLKBUF_X3)
+   0.03    0.25 ^ delaybuf_8_core_clock/Z (CLKBUF_X3)
+   0.03    0.28 ^ delaybuf_9_core_clock/Z (CLKBUF_X1)
+   0.03    0.31 ^ delaybuf_10_core_clock/Z (CLKBUF_X3)
+   0.03    0.34 ^ delaybuf_11_core_clock/Z (CLKBUF_X1)
+   0.03    0.36 ^ delaybuf_12_core_clock/Z (CLKBUF_X3)
+   0.03    0.39 ^ delaybuf_13_core_clock/Z (CLKBUF_X1)
+   0.03    0.42 ^ delaybuf_14_core_clock/Z (CLKBUF_X3)
+   0.03    0.44 ^ delaybuf_15_core_clock/Z (CLKBUF_X1)
+   0.03    0.47 ^ delaybuf_16_core_clock/Z (CLKBUF_X3)
+   0.03    0.50 ^ delaybuf_17_core_clock/Z (CLKBUF_X1)
+   0.03    0.52 ^ delaybuf_18_core_clock/Z (CLKBUF_X3)
+   0.03    0.55 ^ delaybuf_19_core_clock/Z (CLKBUF_X1)
+   0.03    0.58 ^ delaybuf_20_core_clock/Z (CLKBUF_X3)
+   0.03    0.61 ^ delaybuf_21_core_clock/Z (CLKBUF_X1)
+   0.03    0.63 ^ delaybuf_22_core_clock/Z (CLKBUF_X3)
+   0.03    0.66 ^ delaybuf_23_core_clock/Z (CLKBUF_X1)
+   0.03    0.69 ^ delaybuf_24_core_clock/Z (CLKBUF_X3)
+   0.02    0.71 ^ delaybuf_25_core_clock/Z (CLKBUF_X1)
+   0.03    0.74 ^ delaybuf_26_core_clock/Z (CLKBUF_X1)
+   0.03    0.77 ^ delaybuf_27_core_clock/Z (CLKBUF_X1)
+   0.04    0.81 ^ clkbuf_0_s00_axi_aclk/Z (CLKBUF_X3)
+   0.07    0.88 ^ clkbuf_1_1__f_s00_axi_aclk/Z (CLKBUF_X3)
+   0.01    0.89 ^ cnn_core.datapath.weight_ram.gen_ram[3].u_ram/clk (fakeram45_1024x32)
+   0.00    0.89   clock reconvergence pessimism
+   0.05    0.94   library hold time
+           0.94   data required time
+---------------------------------------------------------
+           0.94   data required time
+          -0.98   data arrival time
+---------------------------------------------------------
+           0.03   slack (MET)
+
+
+
+==========================================================================
+finish critical path target clock latency max path
+--------------------------------------------------------------------------
+0.8777
+
+==========================================================================
+finish critical path target clock latency min path
+--------------------------------------------------------------------------
+0.8087
+
+==========================================================================
+finish critical path source clock latency min path
+--------------------------------------------------------------------------
+0.0000
+
+==========================================================================
+finish critical path delay
+--------------------------------------------------------------------------
+7.0989
+
+==========================================================================
+finish critical path slack
+--------------------------------------------------------------------------
+13.6807
+
+==========================================================================
+finish slack div critical path delay
+--------------------------------------------------------------------------
+192.715773
+
+==========================================================================
+finish report_power
+--------------------------------------------------------------------------
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             3.15e-02   7.89e-07   6.97e-03   3.85e-02  49.5%
+Combinational          1.52e-05   7.68e-05   1.19e-02   1.20e-02  15.5%
+Clock                  1.00e-02   1.18e-02   6.69e-04   2.25e-02  28.9%
+Macro                  1.43e-03   5.10e-06   3.19e-03   4.62e-03   6.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  4.30e-02   1.19e-02   2.28e-02   7.77e-02 100.0%
+                          55.4%      15.3%      29.4%

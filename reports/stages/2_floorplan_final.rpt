@@ -1,0 +1,388 @@
+
+==========================================================================
+floorplan final report_tns
+--------------------------------------------------------------------------
+tns max 0.00
+
+==========================================================================
+floorplan final report_wns
+--------------------------------------------------------------------------
+wns max 0.00
+
+==========================================================================
+floorplan final report_worst_slack
+--------------------------------------------------------------------------
+worst slack max 14.47
+
+==========================================================================
+floorplan final report_clock_min_period
+--------------------------------------------------------------------------
+core_clock period_min = 5.53 fmax = 180.74
+
+==========================================================================
+floorplan final report_checks -path_delay min
+--------------------------------------------------------------------------
+Startpoint: s00_axi_aresetn (input port clocked by core_clock)
+Endpoint: cnn_core.datapath.alu_array.gen_alu_lane[0].alu.mac.D0_out[0]$_DFF_PN0_
+          (removal check against rising-edge clock core_clock)
+Path Group: asynchronous
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          4.00    4.00 ^ input external delay
+  3349 5954.80    0.00    0.00    4.00 ^ s00_axi_aresetn (in)
+                                         s00_axi_aresetn (net)
+                  0.00    0.00    4.00 ^ cnn_core.datapath.alu_array.gen_alu_lane[0].alu.mac.D0_out[0]$_DFF_PN0_/RN (DFFR_X1)
+                                  4.00   data arrival time
+
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.00    0.00   clock reconvergence pessimism
+                                  0.00 ^ cnn_core.datapath.alu_array.gen_alu_lane[0].alu.mac.D0_out[0]$_DFF_PN0_/CK (DFFR_X1)
+                          0.18    0.18   library removal time
+                                  0.18   data required time
+-----------------------------------------------------------------------------
+                                  0.18   data required time
+                                 -4.00   data arrival time
+-----------------------------------------------------------------------------
+                                  3.82   slack (MET)
+
+
+Startpoint: cnn_core.datapath.controller.weight_addr_rg[11]$_DFFE_PN0P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: cnn_core.datapath.weight_ram.gen_ram[3].u_ram
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ cnn_core.datapath.controller.weight_addr_rg[11]$_DFFE_PN0P_/CK (DFFR_X1)
+     2    3.30    0.01    0.07    0.07 ^ cnn_core.datapath.controller.weight_addr_rg[11]$_DFFE_PN0P_/QN (DFFR_X1)
+                                         _000038_ (net)
+                  0.01    0.00    0.07 ^ _886120_/A1 (OAI33_X1)
+     1    5.00    0.01    0.02    0.09 v _886120_/ZN (OAI33_X1)
+                                         cnn_core.datapath.weight_ram.gen_ram[3].macro_ce (net)
+                  0.02    0.00    0.09 v cnn_core.datapath.weight_ram.gen_ram[3].u_ram/ce_in (fakeram45_1024x32)
+                                  0.09   data arrival time
+
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.00    0.00   clock reconvergence pessimism
+                                  0.00 ^ cnn_core.datapath.weight_ram.gen_ram[3].u_ram/clk (fakeram45_1024x32)
+                          0.05    0.05   library hold time
+                                  0.05   data required time
+-----------------------------------------------------------------------------
+                                  0.05   data required time
+                                 -0.09   data arrival time
+-----------------------------------------------------------------------------
+                                  0.04   slack (MET)
+
+
+
+==========================================================================
+floorplan final report_checks -path_delay max
+--------------------------------------------------------------------------
+Startpoint: s00_axi_aresetn (input port clocked by core_clock)
+Endpoint: cnn_core.parameter_loader.load_phase[0]$_DFF_PN1_
+          (recovery check against rising-edge clock core_clock)
+Path Group: asynchronous
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          4.00    4.00 ^ input external delay
+  3349 5954.80    0.00    0.00    4.00 ^ s00_axi_aresetn (in)
+                                         s00_axi_aresetn (net)
+                  0.00    0.00    4.00 ^ cnn_core.parameter_loader.load_phase[0]$_DFF_PN1_/SN (DFFS_X1)
+                                  4.00   data arrival time
+
+                  0.00   20.00   20.00   clock core_clock (rise edge)
+                          0.00   20.00   clock network delay (ideal)
+                          0.00   20.00   clock reconvergence pessimism
+                                 20.00 ^ cnn_core.parameter_loader.load_phase[0]$_DFF_PN1_/CK (DFFS_X1)
+                          0.04   20.04   library recovery time
+                                 20.04   data required time
+-----------------------------------------------------------------------------
+                                 20.04   data required time
+                                 -4.00   data arrival time
+-----------------------------------------------------------------------------
+                                 16.04   slack (MET)
+
+
+Startpoint: s00_axi_wvalid (input port clocked by core_clock)
+Endpoint: cnn_core.datapath.feature_reader.window_reg[22][2]$_DFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          4.00    4.00 ^ input external delay
+     2    1.88    0.00    0.00    4.00 ^ s00_axi_wvalid (in)
+                                         s00_axi_wvalid (net)
+                  0.00    0.00    4.00 ^ _516406_/A2 (AND4_X1)
+     1    1.78    0.01    0.05    4.05 ^ _516406_/ZN (AND4_X1)
+                                         _112529_ (net)
+                  0.01    0.00    4.05 ^ _516407_/A (BUF_X2)
+     8   11.02    0.02    0.03    4.08 ^ _516407_/Z (BUF_X2)
+                                         _112530_ (net)
+                  0.02    0.00    4.08 ^ _516408_/A2 (NAND2_X1)
+    10   17.56    0.04    0.05    4.13 v _516408_/ZN (NAND2_X1)
+                                         _112531_ (net)
+                  0.04    0.00    4.13 v _516409_/A (BUF_X1)
+    10   12.14    0.02    0.06    4.19 v _516409_/Z (BUF_X1)
+                                         _112532_ (net)
+                  0.02    0.00    4.19 v _517453_/A1 (OR4_X1)
+     2    2.99    0.02    0.09    4.28 v _517453_/ZN (OR4_X1)
+                                         _113518_ (net)
+                  0.02    0.00    4.28 v _517454_/A2 (NAND2_X1)
+     2    2.64    0.01    0.02    4.30 ^ _517454_/ZN (NAND2_X1)
+                                         _113519_ (net)
+                  0.01    0.00    4.30 ^ _517455_/A (BUF_X1)
+    10   17.49    0.04    0.06    4.36 ^ _517455_/Z (BUF_X1)
+                                         _113520_ (net)
+                  0.04    0.00    4.36 ^ _524006_/A (BUF_X1)
+    10   16.42    0.04    0.07    4.43 ^ _524006_/Z (BUF_X1)
+                                         _120071_ (net)
+                  0.04    0.00    4.43 ^ _524385_/A (BUF_X1)
+    10   16.82    0.04    0.07    4.50 ^ _524385_/Z (BUF_X1)
+                                         _120450_ (net)
+                  0.04    0.00    4.50 ^ _532942_/A (BUF_X1)
+    10   17.96    0.04    0.07    4.56 ^ _532942_/Z (BUF_X1)
+                                         _128991_ (net)
+                  0.04    0.00    4.56 ^ _534570_/A (BUF_X1)
+    10   18.25    0.04    0.07    4.64 ^ _534570_/Z (BUF_X1)
+                                         _130619_ (net)
+                  0.04    0.00    4.64 ^ _551163_/A (BUF_X1)
+    10   17.96    0.04    0.07    4.70 ^ _551163_/Z (BUF_X1)
+                                         _147210_ (net)
+                  0.04    0.00    4.70 ^ _551164_/A (BUF_X1)
+    10   17.96    0.04    0.07    4.77 ^ _551164_/Z (BUF_X1)
+                                         _147211_ (net)
+                  0.04    0.00    4.77 ^ _612999_/S (MUX2_X1)
+     1    1.53    0.01    0.06    4.84 v _612999_/Z (MUX2_X1)
+                                         _209036_ (net)
+                  0.01    0.00    4.84 v _613000_/C1 (AOI222_X1)
+     1    0.93    0.04    0.08    4.92 ^ _613000_/ZN (AOI222_X1)
+                                         _209037_ (net)
+                  0.04    0.00    4.92 ^ _613002_/A2 (AND3_X1)
+     1    1.67    0.01    0.05    4.97 ^ _613002_/ZN (AND3_X1)
+                                         _209039_ (net)
+                  0.01    0.00    4.97 ^ _613003_/B1 (OAI22_X1)
+     2    2.18    0.02    0.02    4.99 v _613003_/ZN (OAI22_X1)
+                                         _209040_ (net)
+                  0.02    0.00    4.99 v _613070_/A1 (OR3_X1)
+     3    4.44    0.02    0.07    5.06 v _613070_/ZN (OR3_X1)
+                                         _209107_ (net)
+                  0.02    0.00    5.06 v _615533_/B2 (AOI21_X1)
+     1    1.60    0.02    0.03    5.10 ^ _615533_/ZN (AOI21_X1)
+                                         _211570_ (net)
+                  0.02    0.00    5.10 ^ _615539_/A2 (NAND4_X1)
+     1    1.49    0.02    0.03    5.13 v _615539_/ZN (NAND4_X1)
+                                         _211576_ (net)
+                  0.02    0.00    5.13 v _615543_/A3 (NOR4_X1)
+     1    1.65    0.04    0.08    5.20 ^ _615543_/ZN (NOR4_X1)
+                                         _211580_ (net)
+                  0.04    0.00    5.20 ^ _615544_/A2 (NOR2_X1)
+     6    9.07    0.02    0.03    5.23 v _615544_/ZN (NOR2_X1)
+                                         _211581_ (net)
+                  0.02    0.00    5.23 v _615545_/A (BUF_X2)
+    10   14.83    0.01    0.04    5.27 v _615545_/Z (BUF_X2)
+                                         _211582_ (net)
+                  0.01    0.00    5.27 v _761734_/C1 (AOI222_X1)
+     1    1.70    0.05    0.09    5.36 ^ _761734_/ZN (AOI222_X1)
+                                         _357232_ (net)
+                  0.05    0.00    5.36 ^ _761735_/A (INV_X1)
+     2    3.01    0.01    0.01    5.37 v _761735_/ZN (INV_X1)
+                                         _357233_ (net)
+                  0.01    0.00    5.37 v _761737_/B1 (AOI222_X1)
+     1    1.58    0.05    0.08    5.45 ^ _761737_/ZN (AOI222_X1)
+                                         _357235_ (net)
+                  0.05    0.00    5.45 ^ _761745_/A2 (OAI222_X1)
+     1    1.05    0.02    0.04    5.49 v _761745_/ZN (OAI222_X1)
+                                         _004679_ (net)
+                  0.02    0.00    5.49 v cnn_core.datapath.feature_reader.window_reg[22][2]$_DFFE_PN0P_/D (DFFR_X1)
+                                  5.49   data arrival time
+
+                  0.00   20.00   20.00   clock core_clock (rise edge)
+                          0.00   20.00   clock network delay (ideal)
+                          0.00   20.00   clock reconvergence pessimism
+                                 20.00 ^ cnn_core.datapath.feature_reader.window_reg[22][2]$_DFFE_PN0P_/CK (DFFR_X1)
+                         -0.05   19.95   library setup time
+                                 19.95   data required time
+-----------------------------------------------------------------------------
+                                 19.95   data required time
+                                 -5.49   data arrival time
+-----------------------------------------------------------------------------
+                                 14.47   slack (MET)
+
+
+
+==========================================================================
+floorplan final report_checks -unconstrained
+--------------------------------------------------------------------------
+Startpoint: s00_axi_aresetn (input port clocked by core_clock)
+Endpoint: cnn_core.parameter_loader.load_phase[0]$_DFF_PN1_
+          (recovery check against rising-edge clock core_clock)
+Path Group: asynchronous
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          4.00    4.00 ^ input external delay
+  3349 5954.80    0.00    0.00    4.00 ^ s00_axi_aresetn (in)
+                                         s00_axi_aresetn (net)
+                  0.00    0.00    4.00 ^ cnn_core.parameter_loader.load_phase[0]$_DFF_PN1_/SN (DFFS_X1)
+                                  4.00   data arrival time
+
+                  0.00   20.00   20.00   clock core_clock (rise edge)
+                          0.00   20.00   clock network delay (ideal)
+                          0.00   20.00   clock reconvergence pessimism
+                                 20.00 ^ cnn_core.parameter_loader.load_phase[0]$_DFF_PN1_/CK (DFFS_X1)
+                          0.04   20.04   library recovery time
+                                 20.04   data required time
+-----------------------------------------------------------------------------
+                                 20.04   data required time
+                                 -4.00   data arrival time
+-----------------------------------------------------------------------------
+                                 16.04   slack (MET)
+
+
+Startpoint: s00_axi_wvalid (input port clocked by core_clock)
+Endpoint: cnn_core.datapath.feature_reader.window_reg[22][2]$_DFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          4.00    4.00 ^ input external delay
+     2    1.88    0.00    0.00    4.00 ^ s00_axi_wvalid (in)
+                                         s00_axi_wvalid (net)
+                  0.00    0.00    4.00 ^ _516406_/A2 (AND4_X1)
+     1    1.78    0.01    0.05    4.05 ^ _516406_/ZN (AND4_X1)
+                                         _112529_ (net)
+                  0.01    0.00    4.05 ^ _516407_/A (BUF_X2)
+     8   11.02    0.02    0.03    4.08 ^ _516407_/Z (BUF_X2)
+                                         _112530_ (net)
+                  0.02    0.00    4.08 ^ _516408_/A2 (NAND2_X1)
+    10   17.56    0.04    0.05    4.13 v _516408_/ZN (NAND2_X1)
+                                         _112531_ (net)
+                  0.04    0.00    4.13 v _516409_/A (BUF_X1)
+    10   12.14    0.02    0.06    4.19 v _516409_/Z (BUF_X1)
+                                         _112532_ (net)
+                  0.02    0.00    4.19 v _517453_/A1 (OR4_X1)
+     2    2.99    0.02    0.09    4.28 v _517453_/ZN (OR4_X1)
+                                         _113518_ (net)
+                  0.02    0.00    4.28 v _517454_/A2 (NAND2_X1)
+     2    2.64    0.01    0.02    4.30 ^ _517454_/ZN (NAND2_X1)
+                                         _113519_ (net)
+                  0.01    0.00    4.30 ^ _517455_/A (BUF_X1)
+    10   17.49    0.04    0.06    4.36 ^ _517455_/Z (BUF_X1)
+                                         _113520_ (net)
+                  0.04    0.00    4.36 ^ _524006_/A (BUF_X1)
+    10   16.42    0.04    0.07    4.43 ^ _524006_/Z (BUF_X1)
+                                         _120071_ (net)
+                  0.04    0.00    4.43 ^ _524385_/A (BUF_X1)
+    10   16.82    0.04    0.07    4.50 ^ _524385_/Z (BUF_X1)
+                                         _120450_ (net)
+                  0.04    0.00    4.50 ^ _532942_/A (BUF_X1)
+    10   17.96    0.04    0.07    4.56 ^ _532942_/Z (BUF_X1)
+                                         _128991_ (net)
+                  0.04    0.00    4.56 ^ _534570_/A (BUF_X1)
+    10   18.25    0.04    0.07    4.64 ^ _534570_/Z (BUF_X1)
+                                         _130619_ (net)
+                  0.04    0.00    4.64 ^ _551163_/A (BUF_X1)
+    10   17.96    0.04    0.07    4.70 ^ _551163_/Z (BUF_X1)
+                                         _147210_ (net)
+                  0.04    0.00    4.70 ^ _551164_/A (BUF_X1)
+    10   17.96    0.04    0.07    4.77 ^ _551164_/Z (BUF_X1)
+                                         _147211_ (net)
+                  0.04    0.00    4.77 ^ _612999_/S (MUX2_X1)
+     1    1.53    0.01    0.06    4.84 v _612999_/Z (MUX2_X1)
+                                         _209036_ (net)
+                  0.01    0.00    4.84 v _613000_/C1 (AOI222_X1)
+     1    0.93    0.04    0.08    4.92 ^ _613000_/ZN (AOI222_X1)
+                                         _209037_ (net)
+                  0.04    0.00    4.92 ^ _613002_/A2 (AND3_X1)
+     1    1.67    0.01    0.05    4.97 ^ _613002_/ZN (AND3_X1)
+                                         _209039_ (net)
+                  0.01    0.00    4.97 ^ _613003_/B1 (OAI22_X1)
+     2    2.18    0.02    0.02    4.99 v _613003_/ZN (OAI22_X1)
+                                         _209040_ (net)
+                  0.02    0.00    4.99 v _613070_/A1 (OR3_X1)
+     3    4.44    0.02    0.07    5.06 v _613070_/ZN (OR3_X1)
+                                         _209107_ (net)
+                  0.02    0.00    5.06 v _615533_/B2 (AOI21_X1)
+     1    1.60    0.02    0.03    5.10 ^ _615533_/ZN (AOI21_X1)
+                                         _211570_ (net)
+                  0.02    0.00    5.10 ^ _615539_/A2 (NAND4_X1)
+     1    1.49    0.02    0.03    5.13 v _615539_/ZN (NAND4_X1)
+                                         _211576_ (net)
+                  0.02    0.00    5.13 v _615543_/A3 (NOR4_X1)
+     1    1.65    0.04    0.08    5.20 ^ _615543_/ZN (NOR4_X1)
+                                         _211580_ (net)
+                  0.04    0.00    5.20 ^ _615544_/A2 (NOR2_X1)
+     6    9.07    0.02    0.03    5.23 v _615544_/ZN (NOR2_X1)
+                                         _211581_ (net)
+                  0.02    0.00    5.23 v _615545_/A (BUF_X2)
+    10   14.83    0.01    0.04    5.27 v _615545_/Z (BUF_X2)
+                                         _211582_ (net)
+                  0.01    0.00    5.27 v _761734_/C1 (AOI222_X1)
+     1    1.70    0.05    0.09    5.36 ^ _761734_/ZN (AOI222_X1)
+                                         _357232_ (net)
+                  0.05    0.00    5.36 ^ _761735_/A (INV_X1)
+     2    3.01    0.01    0.01    5.37 v _761735_/ZN (INV_X1)
+                                         _357233_ (net)
+                  0.01    0.00    5.37 v _761737_/B1 (AOI222_X1)
+     1    1.58    0.05    0.08    5.45 ^ _761737_/ZN (AOI222_X1)
+                                         _357235_ (net)
+                  0.05    0.00    5.45 ^ _761745_/A2 (OAI222_X1)
+     1    1.05    0.02    0.04    5.49 v _761745_/ZN (OAI222_X1)
+                                         _004679_ (net)
+                  0.02    0.00    5.49 v cnn_core.datapath.feature_reader.window_reg[22][2]$_DFFE_PN0P_/D (DFFR_X1)
+                                  5.49   data arrival time
+
+                  0.00   20.00   20.00   clock core_clock (rise edge)
+                          0.00   20.00   clock network delay (ideal)
+                          0.00   20.00   clock reconvergence pessimism
+                                 20.00 ^ cnn_core.datapath.feature_reader.window_reg[22][2]$_DFFE_PN0P_/CK (DFFR_X1)
+                         -0.05   19.95   library setup time
+                                 19.95   data required time
+-----------------------------------------------------------------------------
+                                 19.95   data required time
+                                 -5.49   data arrival time
+-----------------------------------------------------------------------------
+                                 14.47   slack (MET)
+
+
+
+==========================================================================
+floorplan final report_power
+--------------------------------------------------------------------------
+[WARNING STA-2402] power activity propagation through registers did not converge after 50 passes.
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             3.18e-02   2.83e-07   6.97e-03   3.88e-02  71.2%
+Combinational          9.23e-06   2.11e-05   1.10e-02   1.10e-02  20.3%
+Clock                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Macro                  1.43e-03   5.92e-07   3.19e-03   4.62e-03   8.5%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  3.32e-02   2.20e-05   2.12e-02   5.45e-02 100.0%
+                          61.0%       0.0%      38.9%

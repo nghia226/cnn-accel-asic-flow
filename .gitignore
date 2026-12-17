@@ -1,0 +1,21 @@
+# Generated large EDA databases & binaries (reproducible via scripts/run_orfs.sh)
+*.odb
+*.gds
+*.def
+*.spef
+*.guide
+*.zip
+*.tar.gz
+*.blib
+results/*.v
+
+# Logs & scratch
+logs/
+objects/
+*.log
+*.vvp
+*.vcd
+
+# OS / editor
+.DS_Store
+Thumbs.db
